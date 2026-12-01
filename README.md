@@ -1,9 +1,20 @@
-# Heart Disease Prediction - Production Setup Guide
+# SyncHealth — Heart Disease Prediction
+
+A full-stack ML application for **Heart Disease Risk Prediction** using an **XGBoost / Voting Ensemble** model served via a **Flask** backend and a **React** frontend, containerized with **Docker Compose**.
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    FE["React Frontend<br/>(:3000)"] <-->|REST / JSON| API["Flask API<br/>(backend/app.py :5000)"]
+    API --> ML["XGBoost & Voting Ensemble<br/>(xgb_model.pkl, voting_ensemble.pkl)"]
+    TRAIN["train.ipynb"] -->|Exports| ML
+```
 
 ## 📋 Project Structure
 
-```
-Epoch/
+```text
+SyncHealth/
 ├── train.ipynb                 # ML model training & model export
 ├── xgb_model.pkl              # Exported XGBoost model
 ├── voting_ensemble.pkl        # Ensemble model (optional)
